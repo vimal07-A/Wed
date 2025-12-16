@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WaveDev — Web Development Studio</title>
+  <meta name="description" content="We build fast, beautiful web products that convert. w3appdevelopers Web Development Studio." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* refined classic palette for clean, modern UI */
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --muted: #6b7280; /* subdued text */
+      --accent1: #0f172a; /* primary dark text */
+      --accent2: #1e40af; /* refined deep blue */
+      --accent3: #0ea5a4; /* teal for highlights */
+      --accent4: #fb7185; /* warm coral accent */
+      --header-bg: rgba(255,255,255,0.7);
+      --glass-border: rgba(15,23,42,0.06);
+      --glass: rgba(255,255,255,0.85);
+      --radius: 12px;
+      --max-w: 1200px;
+      --shadow-sm: 0 6px 18px rgba(16,24,40,0.06);
+      --shadow-md: 0 12px 30px rgba(16,24,40,0.09);
+      --shadow-lg: 0 18px 48px rgba(16,24,40,0.12);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:#1f2937;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      position:relative;
+      overflow-x:hidden;
+      /* layered subtle gradient base */
+      background-color: #fbfdff;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(245,247,250,1) 40%, rgba(241,244,249,1) 100%);
+    }
+
+    /* Decorative floating gradient blobs */
+    body::before{
+      content:'';
+      position:fixed;
+      z-index:-2;
+      left:-12%;
+      top:-18%;
+      width:66vw;
+      height:66vh;
+      pointer-events:none;
+      /* use the new accents for subtle, elegant blobs */
+      background: radial-gradient(circle at 18% 28%, rgba(37,99,235,0.12), transparent 22%),
+                  radial-gradient(circle at 78% 72%, rgba(6,182,212,0.08), transparent 18%),
+                  radial-gradient(circle at 50% 60%, rgba(251,113,133,0.04), transparent 12%);
+      filter: blur(40px) saturate(1.02);
+      transform: translate3d(0,0,0);
+      animation: blobMove 16s ease-in-out infinite;
+      opacity:0.95;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 80px);
+      opacity:0.9;
+    }
+
+    @keyframes blobMove{
+      0%{transform:translate3d(0,0,0) scale(1)}
+      25%{transform:translate3d(22px,-18px,0) scale(1.02)}
+      50%{transform:translate3d(-12px,14px,0) scale(0.98)}
+      75%{transform:translate3d(14px,8px,0) scale(1.01)}
+      100%{transform:translate3d(0,0,0) scale(1)}
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce){
+      body::before{animation:none}
+    }
+
+    .container{
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    /* NAV */
+    header.nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding: 12px 0;
+      position:sticky;
+      top:0;
+      z-index:1100;
+      background:var(--header-bg);
+      backdrop-filter:blur(8px) saturate(1.02);
+      border-bottom:1px solid var(--glass-border);
+      transition:transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent2),var(--accent3));
+      color:white;font-weight:800;box-shadow: 0 8px 20px rgba(37,99,235,0.14);transition:transform 0.28s ease, box-shadow 0.28s ease;border:1px solid rgba(37,99,235,0.08);
+    }
+    .logo img{display:block;width:100%;height:100%;object-fit:cover}
+    .logo-link{display:inline-block;text-decoration:none}
+    .logo:hover{
+      transform:translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(37,99,235,0.18);
+    }
+    nav.links{display:flex;gap:18px;align-items:center}
+    nav.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:0.95rem;transition:color 0.2s ease}
+    nav.links a:hover{color:var(--accent2)}
+    .btn-quote{background:#0f172a;color:white;padding:9px 14px;border-radius:10px;font-weight:600;border:none;cursor:pointer;box-shadow:var(--shadow-sm)}
+    .mobile-menu{display:none}
+
+    .theme-toggle{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:1rem}
+    .theme-toggle:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,0.12)}
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 480px;
+      gap:48px;
+      align-items:center;
+      padding: 48px 0 32px;
+    }
+    .eyebrow{color:var(--accent1);font-weight:700;font-size:0.85rem}
+    h1{
+      font-size: clamp(28px, 4.6vw, 52px);
+      margin:14px 0 16px;
+      line-height:1.12;
+      letter-spacing:-0.02em;
+      background: linear-gradient(90deg,var(--accent2),var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 6px 18px rgba(37,99,235,0.06);
+    }
+    p.lead{color:var(--muted);max-width:64ch;font-size:1.05rem;line-height:1.6}
+    .actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(90deg,var(--accent2),var(--accent3));color:white;padding:12px 22px;border-radius:10px;border:none;font-weight:800;cursor:pointer;box-shadow:0 8px 30px rgba(37,99,235,0.14);transition:all 0.28s ease;letter-spacing:0.02em}
+    .btn-primary{background:linear-gradient(90deg,var(--accent2),var(--accent3));color:white;padding:12px 22px;border-radius:10px;border:none;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(30,64,175,0.12);transition:all 0.22s ease, transform 0.2s ease;letter-spacing:0.02em}
+    .btn-primary:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 20px 48px rgba(30,64,175,0.18)}
+    .btn-primary:active{transform:translateY(-1px) scale(0.995);box-shadow:0 8px 22px rgba(30,64,175,0.12)}
+    .btn-ghost{background:transparent;padding:12px 20px;border-radius:10px;border:2px solid rgba(15,23,42,0.06);cursor:pointer;font-weight:700;color:var(--accent1);transition:all 0.28s ease}
+    .btn-ghost:hover{background:rgba(37,99,235,0.03);border-color:rgba(37,99,235,0.16);box-shadow:0 6px 18px rgba(16,24,40,0.06);transform:translateY(-2px)}
+
+    .btn-view{background:rgba(255,255,255,0.08);border:none;color:white;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    .btn-view:hover{background:rgba(255,255,255,0.12)}
+    .btn-primary:focus,.btn-ghost:focus,.btn-view:focus{outline:none;box-shadow:0 0 0 6px rgba(59,130,246,0.12)}
+
+    /* preview card */
+    .preview{
+      border-radius:12px;
+      overflow:hidden;
+      background:var(--card);
+      box-shadow:var(--shadow-md);
+      border:1px solid #e5e7eb;
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .preview:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-lg);
+    }
+    .preview .top{
+      padding:16px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:0.9rem;
+    }
+    .preview .screen{
+      background: linear-gradient(135deg,#f8fafc,#f3f4f6);
+      height:320px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#1f2937;
+      padding:20px;
+      position:relative;
+      border-top:1px solid #e5e7eb;
+    }
+    .hero-illustration{position:absolute;right:10px;bottom:10px;width:160px;height:160px;border-radius:12px;pointer-events:none;opacity:0.9}
+    @media (max-width:980px){.hero-illustration{display:none}}
+    .preview .screen::before{
+      content:'';
+      position:absolute;
+      top:0;left:0;right:0;bottom:0;
+      background:radial-gradient(circle at 30% 30%, rgba(59,130,246,0.05), transparent 50%);
+      pointer-events:none;
+    }
+    .preview .screen img{
+      max-width:100%;
+      max-height:260px;
+      width:auto;
+      height:auto;
+      border-radius:8px;
+      object-fit:contain;
+      filter:saturate(0.95) brightness(1.05) contrast(1.1);
+    }
+    .metrics{display:flex;gap:10px;padding:14px}
+    .metric{background:#f8fafc;padding:14px;border-radius:10px;flex:1;text-align:center;font-weight:600;border:1px solid #e5e7eb}
+
+    /* SERVICES */
+    .section{padding:64px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .card{background:var(--card);padding:28px;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid #e5e7eb;transition:all 0.3s ease}
+    .card:hover{box-shadow:var(--shadow-md);border-color:#bfdbfe}
+    .card h4{margin:12px 0 8px;font-size:1.1rem}
+    .card h4{margin:10px 0 6px}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    /* WORK gallery */
+    /* WORK gallery: grid fallback and circular carousel */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px}
+    .project{border-radius:12px;overflow:hidden;background:var(--card);display:block;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);border:1px solid #e5e7eb;transition:all 0.3s ease}
+    .project:hover{box-shadow:var(--shadow-md);border-color:#bfdbfe;transform:translateY(-4px)}
+    .project img{width:100%;height:160px;object-fit:cover;display:block;transition:transform 0.3s ease;filter:saturate(0.95) brightness(1.05) contrast(1.1)}
+    .project:hover img{transform:scale(1.05);filter:saturate(1) brightness(1.08) contrast(1.15)}
+    .project .meta{padding:12px;font-size:0.9rem;color:var(--muted)}
+
+    /* Circular carousel styles (applied on wide screens) */
+    .circle-gallery{display:flex;justify-content:center;align-items:center;padding:28px 0}
+    .carousel{position:relative;width:760px;height:760px;display:block;transform-origin:center center}
+    .carousel .project{position:absolute;left:50%;top:50%;width:220px;height:280px;border-radius:12px;overflow:hidden;transform-origin:center center;transition:transform 0.45s cubic-bezier(.2,.9,.3,1), box-shadow 0.25s ease}
+    .carousel .project .meta{background:transparent;padding:10px 12px;color:var(--muted);font-size:0.9rem}
+    .carousel:hover{cursor:pointer}
+
+    /* Active item scaling */
+    .carousel .project.active{transform:translate(-50%,-50%) scale(1.06);z-index:3;box-shadow:var(--shadow-lg)}
+
+    @media (max-width: 980px){
+      /* Fallback to grid on smaller screens */
+      .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+      .carousel{width:100%;height:auto}
+      .carousel .project{position:relative;margin:0;height:auto;width:100%;transform:none}
+    }
+    .project .title{font-weight:700;margin-top:6px}
+    /* Completed projects section: redesigned overlay cards */
+    .completed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+    .completed-project{position:relative;background:transparent;border-radius:12px;overflow:hidden;border:none;box-shadow:none;transition:transform 0.28s ease, box-shadow 0.28s ease}
+    .completed-project .card-inner{background:var(--card);border:1px solid #e8eef8;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:all 0.28s ease}
+    .completed-project:hover .card-inner{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:rgba(37,99,235,0.06)}
+    .completed-project img{width:100%;height:240px;object-fit:cover;display:block;transition:transform 0.35s ease, filter 0.35s ease}
+    .completed-project:hover img{transform:scale(1.04);filter:brightness(1.03) contrast(1.02)}
+    .completed-project .meta{padding:14px;position:relative;background:transparent}
+    .completed-project .meta h4{margin:0;font-size:1.05rem;color:var(--accent1)}
+    /* overlay title block that slides up on hover */
+    .completed-project .overlay{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.72) 100%);color:white;display:flex;flex-direction:column;gap:6px;transform:translateY(100%);transition:transform 0.28s ease}
+    .completed-project:hover .overlay{transform:translateY(0)}
+    .completed-project .overlay .title{font-weight:700;font-size:1rem;color:white}
+    .completed-project .overlay .desc{font-size:0.9rem;color:rgba(255,255,255,0.95)}
+    .completed-badge{position:absolute;top:12px;right:12px;background:linear-gradient(90deg,var(--accent2),var(--accent3));color:white;padding:8px 12px;border-radius:999px;font-weight:800;font-size:0.78rem;box-shadow:0 8px 22px rgba(37,99,235,0.12);border:1px solid rgba(255,255,255,0.08)}
+    .completed-project{cursor:pointer}
+    @media (max-width:980px){
+      .completed-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .completed-grid{grid-template-columns:repeat(1,1fr)}
+    }
+
+    /* CTA */
+    .cta{
+      border-radius:14px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:28px;
+      background: linear-gradient(90deg,var(--accent2),var(--accent3));color:white;margin-top:48px;
+      box-shadow:var(--shadow-lg);
+      position:relative;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    .cta > div:first-child > div:first-child{font-size:1.25rem;font-weight:800;letter-spacing:-0.01em}
+    .cta > div:first-child > div:last-child{margin-top:8px;font-size:1rem;opacity:0.95}
+    .cta::before{
+      content:'';
+      position:absolute;
+      top:-50%;right:-10%;width:300px;height:300px;
+      background:radial-gradient(circle,rgba(255,255,255,0.15),transparent);
+      border-radius:50%;
+    }
+    .cta > *{
+      position:relative;z-index:1;
+    }
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    form.input-grid{display:grid;gap:10px}
+    input,textarea{padding:12px 14px;border-radius:8px;border:1px solid #d1d5db;font-size:0.95rem;font-family:inherit;transition:border-color 0.2s ease}
+    input:focus,textarea:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+    button.send{background:var(--accent2);color:white;padding:12px 20px;border-radius:8px;border:none;font-weight:700;cursor:pointer;transition:all 0.3s ease}
+    button.send:hover{background:#2563eb;transform:translateY(-2px);box-shadow:0 4px 12px rgba(59,130,246,0.3)}
+
+    /* FOOTER */
+    footer{padding:32px 0;color:var(--muted);font-size:0.95rem;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #e5e7eb;margin-top:32px}
+
+    /* small screens */
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr; padding:28px 0}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      nav.links{display:none}
+      .mobile-menu{display:block}
+      .preview .screen{height:240px}
+      .cta{flex-direction:column;text-align:center;gap:20px}
+      .cta > div:last-child{width:100%}
+    }
+
+    @media (max-width:560px){
+      .gallery{grid-template-columns:1fr}
+      .logo{width:44px;height:44px}
+      .brand .title{font-size:0.95rem}
+    }
+
+    /* small interactions */
+    .hover-up{transition:transform .3s cubic-bezier(.2,.9,.3,1), box-shadow 0.3s ease}
+    .hover-up:hover{transform:translateY(-6px)}
+    
+    .eyebrow{color:var(--accent2);font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em}
+    h2{color:#1f2937;font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0}
+    h4{color:#1f2937}
+    .focus-ring:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,0.12)}
+
+    /* Modal for completed project details */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,0.6);z-index:1000;padding:24px}
+    .modal[hidden]{display:none}
+    .modal-content{background:var(--card);width:100%;max-width:900px;border-radius:16px;padding:20px;box-shadow:var(--shadow-lg);position:relative;border:1px solid #e6eefb}
+    .modal-content img{
+      width:100%;
+      height:auto;
+      object-fit:contain;
+      border-radius:10px;
+      max-height:calc(100vh - 220px);
+      cursor:zoom-in;
+      transition:transform 0.18s ease;
+    }
+    .modal-content h3{margin:12px 0 6px}
+    .modal-content p{color:var(--muted)}
+    .modal-close{position:absolute;right:12px;top:12px;background:transparent;border:none;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer}
+
+    /* Dark theme variables — toggled via [data-theme="dark"] on <html> */
+    [data-theme="dark"]{
+      --bg: #071025;
+      --card: #071a2a;
+      --muted: #9aa6b2;
+      --accent1: #e6eefb;
+      --accent2: #60a5fa;
+      --accent3: #34d399;
+      --accent4: #fb7185;
+      --glass-border: rgba(255,255,255,0.06);
+      color-scheme: dark;
+      background-color: #051025;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <header class="nav" role="banner">
+      <div class="brand" aria-label="Training Trains brand">
+        <a class="logo-link" href="https://trainingtrains.com/" target="_blank" rel="noopener noreferrer" aria-label="Training Trains">
+          <div class="logo" role="img" aria-hidden="false">
+            <img src="https://trainingtrains.com/favicon.ico" alt="Training Trains logo" />
+          </div>
+        </a>
+        <div class="title">
+          <div style="font-weight:700">w3appdevelopers</div>
+          <div style="font-size:0.9rem;color:var(--muted)">Web Development Studio</div>
+        </div>
+      </div>
+
+      <nav class="links" role="navigation" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <button class="btn-quote" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a quote</button>
+      </nav>
+
+      <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+
+      <button class="mobile-menu" aria-label="Open menu" onclick="alert('Mobile menu demo — add your menu here')">
+        ☰
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" aria-labelledby="hero-headline">
+        <div>
+          <div class="eyebrow">Modern web · SaaS · Design systems</div>
+          <h1 id="hero-headline">We build fast, beautiful web products that convert.</h1>
+          <p class="lead">From high-performance single page apps to accessible marketing sites — we deliver production-ready websites and apps focused on speed, accessibility, and measurable business outcomes.</p>
+
+          <div class="actions">
+            <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a project</button>
+            <button class="btn-ghost" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">See our work</button>
+          </div>
+
+          <div style="display:flex;gap:16px;margin-top:18px;flex-wrap:wrap">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="width:40px;height:40px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center">⭐</div>
+              <div>
+                <div style="font-size:0.85rem;color:var(--muted)">Trusted by</div>
+                <div style="font-weight:700">20+ startups & agencies</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="width:40px;height:40px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center">⚡</div>
+              <div>
+                <div style="font-size:0.85rem;color:var(--muted)">Avg. Lighthouse</div>
+                <div style="font-weight:700">92+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview" aria-label="Live preview card example">
+          <div class="top">
+            <div>
+              <div style="font-weight:700">Live Preview</div>
+              <div style="font-size:0.85rem;color:var(--muted)">Dashboard sample</div>
+            </div>
+            <div style="font-size:0.85rem;color:var(--muted)">Demo</div>
+          </div>
+
+          <div class="screen">
+            <div style="text-align:center;">
+              <div style="font-size:1rem;color:#0f172a;">Interactive dashboard</div>
+              <div style="font-size:0.85rem;color:var(--muted);margin-top:6px">Fast, responsive, and accessible</div>
+              <img src="https://images.ui8.net/uploads/shot1_1762940272499.png" alt="Dashboard preview">
+              <div class="hero-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="160" height="160" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="1">
+                      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.9" />
+                      <stop offset="1" stop-color="#34d399" stop-opacity="0.8" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="20" width="120" height="80" rx="14" fill="url(#g1)" opacity="0.14"/>
+                  <circle cx="28" cy="40" r="8" fill="#fff" opacity="0.24" />
+                  <circle cx="72" cy="56" r="6" fill="#fff" opacity="0.18" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div style="font-size:0.85rem;color:var(--muted)">Users</div>
+              <div style="font-size:1.05rem;margin-top:6px">12.4k</div>
+            </div>
+            <div class="metric">
+              <div style="font-size:0.85rem;color:var(--muted)">Sessions</div>
+              <div style="font-size:1.05rem;margin-top:6px">34.2k</div>
+            </div>
+            <div class="metric">
+              <div style="font-size:0.85rem;color:var(--muted)">Conversion</div>
+              <div style="font-size:1.05rem;margin-top:6px">4.7%</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="section" aria-labelledby="services-head">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="color:var(--accent1);font-weight:700">What we do</div>
+            <h2 id="services-head" style="margin:6px 0 0">Services tailored for growth</h2>
+          </div>
+          <div style="color:var(--muted)">Design • Frontend • Backend • Performance</div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="grid-3" role="list">
+          <article class="card hover-up" role="listitem" tabindex="0">
+            <div style="width:44px;height:44px;border-radius:10px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent1)">F</div>
+            <h4>Modern Frontend</h4>
+            <p class="muted">Pixel-perfect, accessible SPAs using React, Next.js, or SvelteKit.</p>
+            <div style="margin-top:10px;color:var(--accent1);font-weight:700">Learn more →</div>
+          </article>
+
+          <article class="card hover-up" role="listitem" tabindex="0">
+            <div style="width:44px;height:44px;border-radius:10px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-weight:700;color:#059669">D</div>
+            <h4>Design Systems</h4>
+            <p class="muted">Reusable component libraries, tokens, and design systems for scale.</p>
+            <div style="margin-top:10px;color:var(--accent1);font-weight:700">Learn more →</div>
+          </article>
+
+          <article class="card hover-up" role="listitem" tabindex="0">
+            <div style="width:44px;height:44px;border-radius:10px;background:#fff7ed;display:flex;align-items:center;justify-content:center;font-weight:700;color:#f97316">P</div>
+            <h4>Performance & SEO</h4>
+            <p class="muted">Lighthouse-first approach: fast, accessible, and indexable websites.</p>
+            <div style="margin-top:10px;color:var(--accent1);font-weight:700">Learn more →</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="section" aria-labelledby="work-head">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="color:var(--accent1);font-weight:700">Selected work</div>
+            <h2 id="work-head" style="margin:6px 0 0">Projects that move metrics</h2>
+          </div>
+          <a href="#work" style="color:var(--muted);text-decoration:none">View case studies →</a>
+        </div>
+
+        <div class="gallery circle-gallery" role="list" aria-label="Project gallery">
+          <div class="carousel" id="projectsCarousel">
+          <a class="project hover-up" href="#" role="listitem" aria-label="Website Design and SEO & Digital Marketing Services">
+            <img src="https://images.ui8.net/uploads/image-06_1681176864045.png" alt="Website Design and SEO & Digital Marketing Services screenshot">
+            <div class="meta"><div class="title">Website Design and SEO & Digital Marketing Services</div></div>
+          </a>
+
+          <a class="project hover-up" href="#" role="listitem" aria-label="E-commerce UI">
+            <img src="https://images.ui8.net/uploads/detail-image-10_1701022231530.jpg" alt="E-commerce interface">
+            <div class="meta"><div class="title">E-commerce UI</div></div>
+          </a>
+
+          <a class="project hover-up" href="#" role="listitem" aria-label="Marketing site">
+            <img src="https://images.ui8.net/uploads/detailed-image-1800x1360_1709705543865.png" alt="Marketing website">
+            <div class="meta"><div class="title">Marketing Site</div></div>
+          </a>
+
+          <a class="project hover-up" href="#" role="listitem" aria-label="Design system">
+            <img src="https://images.ui8.net/uploads/6_1591550791079.jpg" alt="Design system">
+            <div class="meta"><div class="title">Design System</div></div>
+          </a>
+          <a class="project hover-up" href="#" role="listitem" aria-label="Domain and Web Hosting-24/7">
+            <img src="https://images.ui8.net/uploads/01_1549829338277.png" alt="Domain and Web Hosting-24/7">
+            <div class="meta"><div class="title">Domain and Web Hosting-24/7</div></div>
+          </a>
+          <a class="project hover-up" href="#" role="listitem" aria-label="Android Apps">
+            <img src="https://images.ui8.net/uploads/preview-1_1756016041955.jpg" alt="Android Apps">
+            <div class="meta"><div class="title">Android Apps</div></div>
+          </a>
+          <a class="project hover-up" href="#" role="listitem" aria-label="Your App upload in to Google play store">
+            <img src="https://dianapps.com/blog/wp-content/uploads/2024/05/image9.jpg" alt="Your App upload in to Google play store">
+            <div class="meta"><div class="title">Your App upload in to Google play store</div></div>
+          </a>
+          <a class="project hover-up" href="#" role="listitem" aria-label="Web Desining for your Business">
+            <img src="https://images.ui8.net/uploads/ui8-preview-6_1695624998481.jpg" alt="Web Desining for your Business">
+            <div class="meta"><div class="title">Web Desining for your Business</div></div>
+          </a>
+          </div>
+        </div>
+        
+        <!-- COMPLETED PROJECTS -->
+        <div id="completed" class="section" aria-labelledby="completed-head">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="color:var(--accent2);font-weight:700">Completed</div>
+              <h2 id="completed-head" style="margin:6px 0 0">Completed Projects</h2>
+            </div>
+            <div style="color:var(--muted)">Selected work we've shipped</div>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="completed-grid" role="list" aria-label="Completed Projects gallery">
+            <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/shot1_1761927668143.png" alt="Website design project">
+              <div class="meta">
+                <h4>Brit - Digital Agency Website Framer Template</h4>
+                <div class="muted">Lead capture site • SEO • Conversion optimized</div>
+              </div>
+            </article>
+
+            <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/ui-noelle1_1760386780315.jpg" alt="E-commerce app project">
+              <div class="meta">
+                <h4>Noélle Shopify Store E-Commerce Template</h4>
+                <div class="muted">Admin portal • Billing • Server management</div>
+              </div>
+            </article>
+
+            <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/detail-image-1_1758915820766.jpg" alt="Design system">
+              <div class="meta">
+                <h4>Voltz – The Electric Car Framer UI Template</h4>
+                <div class="muted">Design tokens • Storybook • Reusable components</div>
+              </div>
+            </article>
+
+            <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/preview-1-2_1765335029646.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>Devflow - SaaS Website UI Kit</h4>
+                <div class="muted">React • Typescript • Admin dashboard</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/detail_1764612575296.jpg" alt="Hosting banner">
+              <div class="meta">
+                <h4>Casa Haven - Real Estate Ecommerce Website UI KIT</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/preview-07_1764234001323.jpg" alt="Hosting banner">
+              <div class="meta">
+                <h4>Pesion – Fashion Shop Website UI Kit</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/detail_1764317341622.jpg" alt="Hosting banner">
+              <div class="meta">
+                <h4>Sparktive - Digital Agency Website UI KIT</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/ui-preview-2_1760801396670.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>Nedger - Crypto Company Landing Page</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/1_1760759979682.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>HomeIQ - Morden Real Estate Company Website UI Kit</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/11_1761022825083.jpg" alt="Hosting banner">
+              <div class="meta">
+                <h4>FOXMEDIA - Cinematic Creative Agency Website Template for Figma</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/detail-img-6_1762929369957.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>Old Soul - Unique Items Store Ecommerce</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/one-image-sunava_1761894255263.jpg" alt="Hosting banner">
+              <div class="meta">
+                <h4>Sunava – Soft & Natural Travel Web UI Kit</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+            <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/1_1765443621630.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>Premium UI Concept Kit</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/prev-1_1765662138117.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>FinSync - Finance & Investment App</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/details_1_1765573069064.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>Squaretype - Creative Agency & Personal Portfolio HTML Template</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/shot1_1765545560941.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>Volex - Fashion Ecommerce Website UI Kit</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+            <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/thumbnail-1_1765285787593.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>CropCore – Smart & Modern Farming App UI Kit</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/preview-5_1765349217236.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>10 Multipurpose Landing Pages</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/thumbnail-1_1765038310036.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>BdPay Fintech App Dashboard UI KIT</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+             <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/detail-6_1765319009428.jpg" alt="Hosting banner">
+              <div class="meta">
+                <h4>Newsio - News Portal Premium UI KIts App</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+            <article class="completed-project hover-up" role="listitem" tabindex="0">
+              <div class="completed-badge">Completed</div>
+              <img src="https://images.ui8.net/uploads/08ai-assistant-app-uiux-design-kit_1765191180224.png" alt="Hosting banner">
+              <div class="meta">
+                <h4>Nova - AI Assistant App</h4>
+                <div class="muted">React • Typescript • Performance</div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="cta" role="region" aria-label="Call to action">
+          <div>
+            <div style="font-size:1.15rem;font-weight:800">Ready to build something great?</div>
+            <div style="margin-top:6px;opacity:0.95">Let's design and ship fast — with measurables that matter.</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get started</button>
+            <button class="btn-ghost" onclick="alert('Open calendar or scheduling link')">Schedule call</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section" aria-labelledby="contact-head">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
+          <div style="flex:1;min-width:280px">
+            <div style="font-weight:800;font-size:1.15rem">Get in touch</div>
+            <p class="muted" style="margin-top:6px">Tell us about your project — we'll reply within 48 hours.</p>
+
+            <form class="input-grid" style="margin-top:12px" onsubmit="submitForm(event)">
+              <input id="name" class="focus-ring" type="text" placeholder="Your name" required />
+              <input id="email" class="focus-ring" type="email" placeholder="Email" required />
+              <input id="company" class="focus-ring" type="text" placeholder="Company (optional)" />
+              <textarea id="message" class="focus-ring" placeholder="Project details" rows="6" required></textarea>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="send" type="submit">Send message</button>
+                <div class="muted">Or email us at <strong style="color:#0f172a">ceo@w3appdevelopers.com</strong></div>
+              </div>
+            </form>
+          </div>
+
+          <aside style="width:360px;min-width:240px;background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow-sm)">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+              <div style="width:56px;height:56px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center">📍</div>
+              <div>
+                <div style="font-size:0.9rem;color:var(--muted)">Location</div>
+                <div style="font-weight:700">Perundurai,Erode</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+              <div style="width:56px;height:56px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center">📞</div>
+              <div>
+                <div style="font-size:0.9rem;color:var(--muted)">Phone</div>
+                <div style="font-weight:700">+91 9698548633</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:56px;height:56px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center">✉️</div>
+              <div>
+                <div style="font-size:0.9rem;color:var(--muted)">Email</div>
+                <div style="font-weight:700">ceo@w3appdevelopers.com</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;color:var(--muted);font-size:0.95rem">Available for full projects, consulting, and long-term partnerships.</div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer role="contentinfo">
+      <div>© <span id="year"></span> WaveDev — Built with care.</div>
+      <div style="display:flex;gap:16px;align-items:center">
+        <a href="#" style="text-decoration:none;color:var(--muted)">GitHub</a>
+        <a href="#" style="text-decoration:none;color:var(--muted)">Blog</a>
+        <a href="mailto:ceo@w3appdevelopers.com" style="text-decoration:none;color:var(--muted)">ceo@w3appdevelopers.com</a>
+      </div>
+    </footer>
+  </div>
+
+    <!-- Project detail modal -->
+    <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+      <div class="modal-content" role="document">
+        <button class="modal-close" aria-label="Close project details">×</button>
+        <img id="modalImage" src="" alt="Project screenshot" />
+        <h3 id="modalTitle">Project title</h3>
+        <p id="modalDesc">Project description</p>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <a id="modalLink" href="#" class="btn-primary">View case study</a>
+          <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a quote</button>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    // set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // simple form handler (demo)
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Please fill name, email, and message.');
+        return;
+      }
+      // Demo behavior: show summary then reset
+      alert('Thanks, ' + name + '! Your message has been received. (Demo form — wire to backend to enable real sending.)');
+      e.target.reset();
+    }
+
+    // keyboard accessibility: focus visible polyfill for inputs
+    (function(){
+      let mouseDown = false;
+      window.addEventListener('mousedown', ()=> mouseDown = true);
+      window.addEventListener('keydown', (e)=> {
+        if(e.key === 'Tab') mouseDown = false;
+      });
+      document.querySelectorAll('input,button,textarea').forEach(el=>{
+        el.addEventListener('focus', ()=> {
+          if(!mouseDown) el.classList.add('focus-ring');
+        });
+        el.addEventListener('blur', ()=> el.classList.remove('focus-ring'));
+      });
+    })();
+
+    // Arrange carousel items around circle and keep them upright (JS-driven rotation)
+    (function(){
+      const carousel = document.getElementById('projectsCarousel');
+      if(!carousel) return;
+      const items = Array.from(carousel.querySelectorAll('.project'));
+      if(!items.length) return;
+
+      // make sure items are absolutely positioned relative to center
+      items.forEach(el=>{
+        el.style.position = 'absolute';
+        el.style.left = '50%';
+        el.style.top = '50%';
+      });
+
+      let rect = carousel.getBoundingClientRect();
+      function calcRadius(){
+        rect = carousel.getBoundingClientRect();
+        const itemRect = items[0].getBoundingClientRect();
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const maxR = Math.min(cx, cy) - Math.max(itemRect.width, itemRect.height) / 2 - 16;
+        return Math.max(80, maxR);
+      }
+
+      let r = calcRadius();
+      const count = items.length;
+      const baseAngles = items.map((_,i)=> (i / count) * 360);
+
+      // rotation state
+      let rotation = 0; // degrees
+      const speed = 15; // degrees per second (adjustable)
+      let running = true;
+      let last = performance.now();
+
+      function updateTransforms(){
+        items.forEach((el,i)=>{
+          const angle = baseAngles[i] + rotation;
+          // rotate around center by angle, translate outwards, counter-rotate so item remains upright, then center the element
+          el.style.transform = `rotate(${angle}deg) translate(${r}px) rotate(${-angle}deg) translate(-50%,-50%)`;
+        });
+      }
+
+      function animate(now){
+        const dt = (now - last) / 1000;
+        last = now;
+        if(running){
+          rotation = (rotation + dt * speed) % 360;
+        }
+        updateTransforms();
+        requestAnimationFrame(animate);
+      }
+
+      // interactions
+      carousel.addEventListener('pointerenter', ()=> running = false);
+      carousel.addEventListener('pointerleave', ()=> running = true);
+
+      // click to center an item and pause
+      items.forEach((el,i)=>{
+        el.addEventListener('click', ()=>{
+          const target = -baseAngles[i];
+          rotation = ((target % 360) + 360) % 360; // normalize
+          running = false;
+          items.forEach(x=>x.classList.remove('active'));
+          el.classList.add('active');
+          updateTransforms();
+        });
+      });
+
+      window.addEventListener('resize', ()=>{
+        r = calcRadius();
+        updateTransforms();
+      });
+
+      // initial layout + start animation
+      updateTransforms();
+      requestAnimationFrame(animate);
+    })();
+
+    // Build refined overlays and modal for completed projects
+    (function(){
+      const modal = document.getElementById('projectModal');
+      if(!modal) return;
+      const modalImage = document.getElementById('modalImage');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalLink = document.getElementById('modalLink');
+      const closeBtn = modal.querySelector('.modal-close');
+
+      function openModal({title,desc,src,link}){
+        modalImage.src = src || '';
+        modalImage.alt = title || 'Project screenshot';
+        modalImage.title = 'Click to view full size (opens fullscreen or new tab)';
+        modalTitle.textContent = title || 'Project';
+        modalDesc.textContent = desc || '';
+        modalLink.href = link || '#';
+        modal.hidden = false; modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      async function closeModal(){
+        if(document.fullscreenElement){
+          try{ await document.exitFullscreen(); }catch(e){}
+        }
+        modal.hidden = true; modal.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        modalImage.src = '';
+      }
+
+      // allow clicking image to enter fullscreen (fallback to new tab)
+      modalImage.addEventListener('click', async (e)=>{
+        e.stopPropagation();
+        if(document.fullscreenElement){
+          try{ await document.exitFullscreen(); }catch(e){}
+          return;
+        }
+        if(modalImage.requestFullscreen){
+          try{ await modalImage.requestFullscreen(); }catch(err){ window.open(modalImage.src, '_blank'); }
+        }else{
+          window.open(modalImage.src, '_blank');
+        }
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+      window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+      document.querySelectorAll('.completed-project').forEach(el=>{
+        // wrap in card-inner if necessary
+        let inner = el.querySelector('.card-inner');
+        if(!inner){
+          inner = document.createElement('div'); inner.className = 'card-inner';
+          while(el.firstChild) inner.appendChild(el.firstChild);
+          el.appendChild(inner);
+        }
+        const title = inner.querySelector('.meta h4')?.textContent?.trim() || '';
+        const desc = inner.querySelector('.meta .muted')?.textContent?.trim() || '';
+        const img = inner.querySelector('img');
+        const src = img?.src || '';
+        // create overlay only if missing
+        if(!inner.querySelector('.overlay')){
+          const overlay = document.createElement('div'); overlay.className='overlay';
+          overlay.innerHTML = `<div class="title">${title}</div><div class="desc">${desc}</div><div style="margin-top:8px"><button class="btn-view" aria-label="View project">View</button></div>`;
+          inner.appendChild(overlay);
+          // wire up the 'View' CTA inside overlay
+          overlay.querySelector('.btn-view').addEventListener('click', (ev)=>{
+            ev.stopPropagation();
+            openModal({title,desc,src,link:'#'});
+          });
+        }
+        // click to open modal (article-level click)
+        el.addEventListener('click', (ev)=>{
+          ev.preventDefault();
+          openModal({title,desc,src,link:'#'});
+        });
+      });
+    })();
+
+    // Theme toggle (dark mode) with persistence
+    (function(){
+      const toggle = document.getElementById('themeToggle');
+      if(!toggle) return;
+      const KEY = 'site-theme';
+      function applyTheme(theme){
+        if(theme === 'dark'){
+          document.documentElement.setAttribute('data-theme','dark');
+          toggle.textContent = '☀️';
+          toggle.setAttribute('aria-pressed','true');
+        }else{
+          document.documentElement.removeAttribute('data-theme');
+          toggle.textContent = '🌙';
+          toggle.setAttribute('aria-pressed','false');
+        }
+      }
+      // initialize
+      const saved = localStorage.getItem(KEY);
+      if(saved) applyTheme(saved);
+      else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
+
+      toggle.addEventListener('click', ()=>{
+        const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(now);
+        localStorage.setItem(KEY, now);
+      });
+    })();
+  </script>
+</body>
+</html>
